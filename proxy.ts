@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
 
   // Rule: Check if admin-wazifa.runasp.net then enter the dashboard
   const isAdminHost = host.includes("admin-wazifa.runasp.net");
-  if (isAdminHost) {
+  if (isAdminHost && !pathname.includes("/dashboard")) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
