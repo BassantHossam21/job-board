@@ -10,13 +10,15 @@ export function proxy(request: NextRequest) {
   console.log("Next URL:", url);
   console.log("Pathname:", pathname);
 
-  const isAdminHost = host.startsWith("admin.");
+  // Rule: Check if admin-wazifa.runasp.net then enter the dashboard
+  const isAdminHost = host.includes("admin-wazifa.runasp.net");
   if (isAdminHost) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 
-  
-  if (pathname === "/dashboard" || pathname.startsWith("/dashboard/")) {
+  // Rule: Check if wazifa.runasp.net and trying to access /dashboard, then redirect to home
+  const isMainDomain = host.includes("wazifa.runasp.net");
+  if (isMainDomain && pathname.includes("/dashboard")) {
     return NextResponse.redirect(new URL('/', request.url));
   }
 
