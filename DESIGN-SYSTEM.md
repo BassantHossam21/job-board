@@ -159,7 +159,7 @@ className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiase
 ```ts
 // حد أسود تقيل + ظل حاد + حركة لما تقفي عليه وتدوسي
 const brutal =
-  "border-2 border-border font-bold shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+  "border-3 border-border font-bold shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
 ```
 
 **وبدّلي الـ variants دي:**
@@ -186,9 +186,9 @@ destructive: `${brutal} bg-destructive text-destructive-foreground`,
 
 | الجزء | بدّلي | بـ |
 |---|---|---|
-| `Card` | `ring-1 ring-foreground/10` | `border-2 border-border shadow-brutal` |
+| `Card` | `ring-1 ring-foreground/10` | `border-3 border-border shadow-brutal` |
 | `CardTitle` | `font-medium` | `font-bold` |
-| `CardFooter` | `border-t` | `border-t-2 border-border` |
+| `CardFooter` | `border-t` | `border-t-3 border-border` |
 
 ---
 
@@ -197,7 +197,7 @@ destructive: `${brutal} bg-destructive text-destructive-foreground`,
 | بدّلي | بـ |
 |---|---|
 | `h-8` | `h-10` |
-| `border` | `border-2` |
+| `border` | `border-3` |
 | `bg-transparent` | `bg-background` |
 | `px-2.5` | `px-3` |
 | `text-base` | `font-mono text-base` |
@@ -217,7 +217,7 @@ destructive: `${brutal} bg-destructive text-destructive-foreground`,
 ## القواعد
 
 ### الحد والظل
-| الحاجة | حد `border-2` | ظل `shadow-brutal` | حركة hover |
+| الحاجة | حد `border-3` | ظل `shadow-brutal` | حركة hover |
 |---|---|---|---|
 | Button | ✅ | ✅ | ✅ |
 | Card, Dialog, Popover | ✅ | ✅ | ❌ |
@@ -250,9 +250,9 @@ destructive: `${brutal} bg-destructive text-destructive-foreground`,
 1. `npx shadcn@latest add <name>`
 2. ⚠️ لو سألك يكتب فوق `button.tsx` أو أي ملف عدّلتيه، جاوبي **No**
 3. افتحي ملف المكوّن في `components/ui/`، واسألي نفسك:
-   - **صندوق؟** بدّلي `border` بـ `border-2 border-border`، و`ring-*` أو `shadow-*` بـ `shadow-brutal`
+   - **صندوق؟** بدّلي `border` بـ `border-3 border-border`، و`ring-*` أو `shadow-*` بـ `shadow-brutal`
    - **بيتداس؟** استخدمي `brutal` زي الزرار
-   - **خانة كتابة؟** `border-2` و`focus-visible:shadow-brutal-accent`
+   - **خانة كتابة؟** `border-3` و`focus-visible:shadow-brutal-accent`
 4. المكوّن هياخد الألوان والحواف الحادة لوحده من `globals.css`
 
 ---
