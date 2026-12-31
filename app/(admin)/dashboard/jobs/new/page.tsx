@@ -1,11 +1,18 @@
-import Link from "next/link";
+import AdminPageHeader from "@/components/common/AdminPageHeader";
+import CreateJobForm from "@/components/job-management/CreateJobForm";
 
 function NewJobPage() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 h-screen">
-      <h1>New Job</h1>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/jobs">Back to Jobs</Link>
-    </div>
+    <>
+      <AdminPageHeader
+        title="CREATE JOB"
+        subtitle="NEW LISTING"
+        actionButtonLink="/dashboard/jobs"
+        actionButtonVariant="outline"
+        actionButtonText="← BACK"
+      />
+      <CreateJobForm />
+    </>
   );
 }
 

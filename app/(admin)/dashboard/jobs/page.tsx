@@ -1,14 +1,19 @@
-import Link from "next/link";
+import AdminPageHeader from "@/components/common/AdminPageHeader";
+import JobManagementTable from "@/components/job-management/JobManagementTable";
+import { JobsData } from "@/data";
 
 function JobsManagementPage() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 h-screen">
-      <h1>Jobs Management</h1>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/jobs/new">New Job</Link>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/jobs/1">Job 1</Link>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/jobs/2">Job 2</Link>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/jobs/3">Job 3</Link>
-    </div>
+    <>
+      <AdminPageHeader
+        title="JOB POSTS"
+        subtitle={`${JobsData.length} ACTIVE LISTINGS`}
+        actionButtonLink="/dashboard/jobs/new"
+        actionButtonVariant="neon"
+        actionButtonText="+ CREATE JOB"
+      />
+      <JobManagementTable jobs={JobsData} />
+    </>
   );
 }
 
