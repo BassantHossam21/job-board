@@ -1,3 +1,9 @@
+import Link from "next/link";
+import { JobsData } from "@/data";
+import JobNotFound from "@/components/jobs/JobNotFound";
+import JobDescription from "@/components/jobs/JobDescription";
+import JobApplyForm from "@/components/jobs/JobApplyForm";
+
 export const instant = false;
 
 type Props = {
@@ -6,15 +12,24 @@ type Props = {
 
 async function JobDetailsPage({ params }: Props) {
   const { id } = await params;
-  console.log(id);
+  const job = JobsData.find((job) => job.id === id);
+
+  if (!job) {
+    return <JobNotFound />;
+  }
+
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <h1 className="text-4xl font-bold">Job Details</h1>
-      <div className="flex flex-col items-center justify-center border-2 border-gray-300 rounded-md p-4">
-        <h2 className="text-2xl font-bold">Frontend Engineer</h2>
-        <p className="text-gray-500">Remote Position</p>
-        <p className="text-gray-500">Job Description</p>
-        <p className="text-gray-500">Job Requirements</p>
+    <div className="mx-auto w-full max-w-7xl px-6 py-8">
+      <Link
+        href="/jobs"
+        className="font-mono text-sm text-muted-foreground hover:text-accent"
+      >
+        ← ALL POSITIONS
+      </Link>
+
+      <div className="mt-6 grid grid-cols-1 lg:grid-cols-3">
+        <JobDescription job={job} />
+        <JobApplyForm />
       </div>
     </div>
   );
