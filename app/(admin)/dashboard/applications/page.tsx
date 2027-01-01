@@ -1,14 +1,26 @@
-import Link from "next/link";
+// TODO (مؤقت): JobsData و ApplicationsData و CandidateData يتبدّلوا بـ
+// getJobs() و getApplications() و getCandidates() (+ check على result.success).
+import AdminPageHeader from "@/components/common/AdminPageHeader";
+import ApplicationsListingWrapper from "@/components/applications/ApplicationsListingWrapper";
+import { JobsData, ApplicationsData, CandidateData } from "@/data";
 
-function ApplicationsPage() {
+function ApplicationsManagementPage() {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 h-screen">
-      <h1>Applications</h1>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/applications/1">Application 1</Link>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/applications/2">Application 2</Link>
-      <Link className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600" href="/dashboard/applications/3">Application 3</Link>
-    </div>
+    <>
+      <AdminPageHeader
+        title="APPLICATIONS"
+        subtitle={`${ApplicationsData.length} ACTIVE APPLICATIONS`}
+        actionButtonLink="/dashboard/users"
+        actionButtonVariant="outline"
+        actionButtonText="VIEW ALL USERS →"
+      />
+      <ApplicationsListingWrapper
+        jobs={JobsData}
+        applications={ApplicationsData}
+        candidates={CandidateData}
+      />
+    </>
   );
 }
 
-export default ApplicationsPage;
+export default ApplicationsManagementPage;

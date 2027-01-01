@@ -49,7 +49,9 @@
 - [ ] `/dashboard/jobs/[jobId]/edit`: `EditJobForm` اتعمل (`"use client"` + `useState`)، بس `handleSubmit` بيرجع لصفحة الوظايف من غير ما يحفظ. ناقص:
   - [x] الصفحة بتعرض الفورم و`JobNotFound` لو الوظيفة مش موجودة
   - [ ] action للتعديل يتربط في `handleSubmit`
-- [ ] `/dashboard/applications`
+- [ ] `/dashboard/applications`: الصفحة كلها اتعملت (بتستخدم `JobsData` و`ApplicationsData` و`CandidateData`، يتبدّلوا بالـ services). ناقص:
+  - [ ] زراير SHORTLIST و REJECT في `components/applications/ApplicationsTable.tsx` شكل بس (الـ Provider مفيهوش setter للـ status)
+  - [ ] زرار `VIEW ALL USERS →` بيودّي على `/dashboard/users` (مش موجودة، 404)
 - [ ] `/dashboard/applications/[applicationId]`
 - [ ] `/dashboard/applications/[applicationId]/review`
 
