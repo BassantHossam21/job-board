@@ -10,6 +10,7 @@
 - [ ] `data/ApplicationsData.ts`: طلبات وهمية، تتبدّل بـ `getApplications()`
 - [ ] `data/JobsData.ts` و`data/CandidateData.ts`: بيانات ثابتة، تتبدّل بالداتابيز
 - [ ] `app/(client)/jobs/[id]/page.tsx`: `JobsData.find(...)`، يتبدّل بـ `getJob(id)` + `ServiceResult`
+- [ ] `app/(admin)/dashboard/jobs/[jobId]/edit/page.tsx`: `JobsData.find(...)`، يتبدّل بـ `getJob(jobId)` من `services/jobs/jobs.service` (لسه مش موجود)
 - [ ] `app/(admin)/dashboard/page.tsx`: `JobsData` و`ApplicationsData`، يتبدّلوا بـ `getJobs()` و`getApplications()`
 - [ ] `app/(client)/jobs/page.tsx`: `jobs={JobsData}`، يتبدّل بـ `getJobs()`
 
@@ -24,9 +25,11 @@
 - [ ] أرقام الـ Hero ثابتة (13 و127 و7.8 و● ONLINE): `components/landing/HeroSection.tsx`
 - [ ] صندوق AI MATCH SCORE ثابت (7.8): `components/jobs/JobDescription.tsx`
 - [ ] زرار APPLY FILTERS مش بيعمل حاجة: `components/jobs/FilterSidebar.tsx`
-- [ ] زراير EDIT وDELETE في `components/job-management/JobManagementTable.tsx` شكل بس:
-  - [ ] EDIT يودّي على `/dashboard/jobs/[id]/edit`
-  - [ ] DELETE يفتح `DeletePopup` (`npx shadcn@latest add alert-dialog`) وبعدين يمسح من الداتابيز
+- [ ] زرار DELETE في `components/job-management/JobManagementTable.tsx` شكل بس:
+  - [x] EDIT يودّي على `/dashboard/jobs/[id]/edit` (اتربط بـ `useRouter`)
+  - [x] `components/common/DeletePopup.tsx` اتعمل (من غير shadcn)
+  - [x] DELETE بيفتح `DeletePopup` (`useState`: `jobToDelete`)
+  - [ ] CONFIRM DELETE بيقفل البوب أب بس (`console.log`)، يتبدّل بـ `deleteJob(id)` من الداتابيز
 
 ## 🟡 حاجات مش مظبوطة مع البيانات
 
@@ -40,12 +43,12 @@
 ## 🟡 صفحات لسه ما اتعملتش (كود قديم أو فاضية)
 
 - [x] `/dashboard/jobs`: الهيدر والجدول اتعملوا (بيستخدموا `JobsData`، يتبدّل بـ `getJobs()`)
-- [ ] `/dashboard/jobs/new`: الصفحة والهيدر والفورم اتعملوا، بس `CreateJobForm` شكل بس. ناقص:
-  - [ ] `app/actions/jobs/jobs.action.ts` (`handleCreateJob` + `CreateJobState`)
-  - [ ] `"use client"` + `useActionState` + عرض الأخطاء تحت الخانات
-  - [ ] زرار PUBLISH يبقى `type="submit"`
+- [ ] `/dashboard/jobs/new`: الصفحة والفورم اتعملوا (`"use client"` + `useActionState` + عرض الأخطاء). ناقص:
+  - [ ] `handleCreateJob` في `app/actions/jobs/jobs.action.ts` وهمي (بيرجع `undefined`)، يتبدل بالحقيقي (validation + حفظ + redirect)
 - [ ] `/dashboard/jobs/[jobId]`
-- [ ] `/dashboard/jobs/[jobId]/edit`
+- [ ] `/dashboard/jobs/[jobId]/edit`: `EditJobForm` اتعمل (`"use client"` + `useState`)، بس `handleSubmit` بيرجع لصفحة الوظايف من غير ما يحفظ. ناقص:
+  - [x] الصفحة بتعرض الفورم و`JobNotFound` لو الوظيفة مش موجودة
+  - [ ] action للتعديل يتربط في `handleSubmit`
 - [ ] `/dashboard/applications`
 - [ ] `/dashboard/applications/[applicationId]`
 - [ ] `/dashboard/applications/[applicationId]/review`

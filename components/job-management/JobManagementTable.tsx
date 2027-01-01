@@ -1,8 +1,11 @@
-// TODO (مؤقت): زراير EDIT و DELETE شكل بس ومش مربوطين بحاجة.
-// EDIT: يودّي على /dashboard/jobs/[id]/edit
-// DELETE: يفتح DeletePopup (shadcn alert-dialog) وبعدين يمسح من الداتابيز
+"use client";
+// TODO (مؤقت): handleDeleteJob بيقفل البوب أب بس ومش بيمسح حاجة.
+// يتبدّل بـ deleteJob(jobToDelete.id) لما نوصل للداتابيز.
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import DeletePopup from "@/components/common/DeletePopup";
 import { cn } from "@/lib/utils";
 import { Job } from "@/types";
 
@@ -13,6 +16,18 @@ type Props = {
 };
 
 function JobManagementTable({ jobs }: Props) {
+  const navigate = useRouter();
+  const [jobToDelete, setJobToDelete] = useState<Job | null>(null);
+
+  const onEditJob = (jobId: string) => {
+    navigate.push(`/dashboard/jobs/${jobId}/edit`);
+  };
+
+  const handleDeleteJob = () => {
+    console.log(`Deleting job with ID: ${jobToDelete?.id}`);
+    setJobToDelete(null);
+  };
+
   return (
     <div className="mt-8 overflow-x-auto border-3 border-border">
       <table className="w-full">
@@ -63,6 +78,7 @@ function JobManagementTable({ jobs }: Props) {
                     type="button"
                     variant="outline"
                     className="h-8 border-2 px-3.5 text-xs shadow-none! hover:translate-0 hover:shadow-none!"
+                    onClick={() => onEditJob(job.id)}
                   >
                     EDIT
                   </Button>
@@ -70,6 +86,7 @@ function JobManagementTable({ jobs }: Props) {
                     type="button"
                     variant="destructive"
                     className="h-8 border-2 border-l-0 px-3 text-xs shadow-none! hover:translate-0 hover:shadow-none!"
+                    onClick={() => setJobToDelete(job)}
                   >
                     DELETE
                   </Button>
@@ -79,6 +96,12 @@ function JobManagementTable({ jobs }: Props) {
           ))}
         </tbody>
       </table>
+
+      <DeletePopup
+        isOpen={jobToDelete !== null}
+        onDelete={handleDeleteJob}
+        onCancel={() => setJobToDelete(null)}
+      />
     </div>
   );
 }
