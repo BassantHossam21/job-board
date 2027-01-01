@@ -37,7 +37,7 @@
 - [ ] اختيارات JOB TYPE: CONTRACT وPART-TIME مالهمش وظايف
 - [ ] `posted` في الوظايف مكتوبة ثابتة (`"16 DAYS AGO"`)، ومش بتتحسب من تاريخ
 - [ ] `description` و`requirements` في `JobsData` متكتبين من عندنا
-- [ ] لينك USERS في `AdminSidebar`: صفحة `/dashboard/users` مش موجودة (404)
+- [x] لينك USERS في `AdminSidebar`: صفحة `/dashboard/users` اتعملت
 - [ ] اللينك المنوّر في `AdminSidebar` مش بينوّر في الصفحات اللي جوه (`/dashboard/jobs/5`)
 
 ## 🟡 صفحات لسه ما اتعملتش (كود قديم أو فاضية)
@@ -51,7 +51,10 @@
   - [ ] action للتعديل يتربط في `handleSubmit`
 - [ ] `/dashboard/applications`: الصفحة كلها اتعملت (بتستخدم `JobsData` و`ApplicationsData` و`CandidateData`، يتبدّلوا بالـ services). ناقص:
   - [ ] زراير SHORTLIST و REJECT في `components/applications/ApplicationsTable.tsx` شكل بس (الـ Provider مفيهوش setter للـ status)
-  - [ ] زرار `VIEW ALL USERS →` بيودّي على `/dashboard/users` (مش موجودة، 404)
+  - [x] زرار `VIEW ALL USERS →` بيودّي على `/dashboard/users` (الصفحة اتعملت)
+- [ ] `/dashboard/users`: الصفحة كلها اتعملت (بتستخدم `JobsData` و`ApplicationsData` و`CandidateData`، يتبدّلوا بالـ services). ناقص:
+  - [ ] `statusVariant` متكرر في 3 ملفات (`RecentApplications` و`ApplicationsTable` و`UsersList`)، ممكن يتنقل لمكان مشترك
+  - [ ] زرار `+ CREATE USER` بيودّي على `/dashboard/users/new` (مش موجودة، 404)
 - [ ] `/dashboard/applications/[applicationId]`
 - [ ] `/dashboard/applications/[applicationId]/review`
 
